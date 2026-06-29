@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tính L từ D + TON</title>
+
+<style>
+body{
+    font-family: Arial;
+    max-width: 450px;
+    margin: 30px auto;
+    padding: 20px;
+}
+input{
+    width: 100%;
+    padding: 12px;
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+#kq, #kq2{
+    margin-top: 20px;
+    font-size: 18px;
+    font-weight: bold;
+    color: green;
+    line-height: 1.6;
+}
+.logo{
+    text-align:center;
+}
+.logo img{
+    width:250px;
+    margin-bottom:10px;
+}
+hr{
+    margin: 25px 0;
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGO -->
+<div class="logo">
+    <img src="https://thaichamvn.org/wp-content/uploads/2025/04/Logo-Ip-new-final-25-05-61-01-Le-Vy.jpg">
+</div>
+
+<h2>Tính chiều dài film (theo đường kính)</h2>
+
+<!-- ===== PHẦN 1: D → L (GIỮ NGUYÊN CODE CŨ) ===== -->
+<input type="number" id="d" placeholder="Nhập D (mm)" oninput="tinhD()">
+
+<div id="kq">Nhập D để xem kết quả</div>
+
+<script>
+function tinhD(){
+    let D = Number(document.getElementById("d").value);
+
+    if(D <= 0){
+        document.getElementById("kq").innerHTML = "Nhập D hợp lệ";
+        return;
+    }
+
+    let L = 0.00979 * D * D + 0.014 * D - 2.8;
+
+    document.getElementById("kq").innerHTML =
+        "L = " + L.toFixed(2) + " m";
+}
+</script>
+
+<hr>
+
+<h2> Báo cáo sản xuất (theo kg)</h2>
+
+<input type="number" id="ton" placeholder="Nhập khối lượng (kg)" oninput="tinhTON()">
+
+<div id="kq2">Nhập số Kg để xem kết quả</div>
+
+<script>
+function tinhTON(){
+
+    let ton = Number(document.getElementById("ton").value);
+
+    if(ton <= 0){
+        document.getElementById("kq2").innerHTML = "Nhập khối luượn hợp lệ";
+        return;
+    }
+
+    // ===== CONSTANTS =====
+    let goi = ton/1000 * 50000;
+    let dz = goi / 12;
+    let thung = goi / 360;
+
+    let goiPerMin = 235 * 6;
+    let timeMin = goi / goiPerMin/60;
+
+    let filmPerGoi = 0.085 / 6;
+    let film = goi * filmPerGoi;
+
+    // ===== OUTPUT =====
+    document.getElementById("kq2").innerHTML =
+        "📦 Dz: " + dz.toFixed(2) + "<br>" +
+        "📦 Thùng: " + thung.toFixed(2) + "<br>" +
+        "⏱ Thời gian: " + timeMin.toFixed(2) + " giờ<br>" +
+        "🎞 Film: " + film.toFixed(2) + " m";
+}
+</script>
+
+</body>
+</html>
